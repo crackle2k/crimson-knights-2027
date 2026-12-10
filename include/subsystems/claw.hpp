@@ -1,20 +1,27 @@
 #pragma once
 
 #include "api.h"
+#include "control_math.hpp"
 
 class Claw {
   public:
-	Claw(int port);
+	explicit Claw(int port);
 
 	void init();
 	void open();
 	void close();
+	void update();
+	double temperature() const;
 	void driver(pros::Controller& controller);
 
   private:
-	pros::Motor motor;
-	bool moving = false;
-	std::uint32_t move_start = 0;
+	enum class Motion { Idle, Opening, Closing };
 
-	void move_to(double degrees);
+	pros::Motor motor;
+	Motion motion = Motion::Idle;
+	std::uint32_t motion_started_at = 0;
+	control::StallDetector stall;
+
+	void start(Motion next, int millivolts);
+	void finish();
 };
