@@ -14,15 +14,8 @@ constexpr int DRIVETRAIN_RIGHT_MOTOR_2 = 20;
 constexpr int DR4B_LEFT_MOTOR = 11;
 constexpr int DR4B_RIGHT_MOTOR = -12;
 
-constexpr int DR4B_ZERO_VOLTAGE = 6000;
-constexpr std::uint32_t DR4B_ZERO_TIMEOUT_MS = 3000;
-constexpr std::uint32_t DR4B_ZERO_SPIN_UP_MS = 300;
-constexpr std::uint32_t DR4B_STALL_TIME_MS = 150;
-constexpr double DR4B_STALL_SPEED_RPM = 5;
-
 constexpr double DR4B_MIN_POSITION = 0;
 constexpr double DR4B_MAX_POSITION = 1000;
-constexpr int DR4B_UNZEROED_MAX_POWER = 50;
 constexpr int DR4B_CURRENT_LIMIT_MA = 2500;
 
 constexpr double DR4B_MATCH_LOAD = 30;

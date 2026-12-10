@@ -25,20 +25,10 @@ void disabled() {}
 
 void competition_initialize() {}
 
-void zero_lift_blocking() {
-	dr4b.start_zeroing();
-	while (dr4b.is_zeroing()) {
-		dr4b.update();
-		pros::delay(LOOP_DELAY_MS);
-	}
-}
-
-void autonomous() {
-	zero_lift_blocking();
-}
+void autonomous() {}
 
 void update_place() {
-	if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A) && dr4b.is_zeroed()) {
+	if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_A)) {
 		dr4b.push_down(DR4B_PLACE_VOLTAGE);
 		placing = true;
 		place_started_at = pros::millis();
@@ -50,35 +40,19 @@ void update_place() {
 	}
 }
 
-const char* lift_status() {
-	if (dr4b.is_zeroed()) {
-		return "zeroed";
-	}
-	return dr4b.is_zeroing() ? "zeroing" : "NOT ZEROED";
-}
-
 void show_status() {
-	pros::lcd::print(0, "Lift: %s", lift_status());
+	pros::lcd::print(0, "Lift position: %.0f", dr4b.position());
 	pros::lcd::print(1, "Lift temp: %.0f C", dr4b.hottest_temperature());
 	pros::lcd::print(2, "Claw temp: %.0f C", claw.temperature());
 }
 
 void opcontrol() {
-	bool was_zeroing = dr4b.is_zeroing();
-	dr4b.start_zeroing();
-
 	while (true) {
 		drivetrain.driver(controller);
 		dr4b.driver(controller);
 		claw.driver(controller);
 		update_place();
 		show_status();
-
-		if (was_zeroing && !dr4b.is_zeroing()) {
-			controller.rumble(dr4b.is_zeroed() ? "." : "---");
-		}
-		was_zeroing = dr4b.is_zeroing();
-
 		pros::delay(LOOP_DELAY_MS);
 	}
 }
