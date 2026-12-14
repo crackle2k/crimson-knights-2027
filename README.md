@@ -19,3 +19,17 @@ L1, R1 and the other buttons do nothing.
 3. The claw starts open. Press A to close it.
 
 Ports and limits are in `include/constants.hpp`.
+
+## Ports
+
+| Part | Port |
+|---|---|
+| Left drive motor 1 | 4 |
+| Left drive motor 2 | 10 |
+| Right drive motor 1 | 5 |
+| Right drive motor 2 | 20 |
+| Left lift motor | 11 |
+| Right lift motor | 12 |
+| Claw piston solenoid | A (3-wire port) |
+
+Numbers 1 to 21 are Smart Ports. Letters are 3-wire ports.
