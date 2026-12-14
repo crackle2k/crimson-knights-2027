@@ -15,21 +15,8 @@ constexpr int DR4B_LEFT_MOTOR = 11;
 constexpr int DR4B_RIGHT_MOTOR = -12;
 
 constexpr double DR4B_MIN_POSITION = 0;
-constexpr double DR4B_MAX_POSITION = 1000;
+constexpr double DR4B_MAX_POSITION = 600;
+constexpr int DR4B_SPEED_RPM = 200;
 constexpr int DR4B_CURRENT_LIMIT_MA = 2500;
 
-constexpr double DR4B_MATCH_LOAD = 30;
-constexpr int DR4B_PRESET_SPEED = 200;
-
-constexpr int DR4B_PLACE_VOLTAGE = 8000;
-constexpr std::uint32_t DR4B_PLACE_TIME_MS = 200;
-
-constexpr int CLAW_MOTOR = 8;
-constexpr int CLAW_OPEN_VOLTAGE = -6000;
-constexpr int CLAW_CLOSE_VOLTAGE = 6000;
-constexpr int CLAW_GRIP_VOLTAGE = 2500;
-constexpr int CLAW_CURRENT_LIMIT_MA = 750;
-constexpr std::uint32_t CLAW_TIMEOUT_MS = 2000;
-constexpr std::uint32_t CLAW_SPIN_UP_MS = 100;
-constexpr std::uint32_t CLAW_STALL_TIME_MS = 100;
-constexpr double CLAW_STALL_SPEED_RPM = 5;
+constexpr char CLAW_PISTON_PORT = 'A';

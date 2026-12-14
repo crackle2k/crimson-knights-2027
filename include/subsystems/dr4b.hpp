@@ -7,9 +7,7 @@ class Dr4b {
 	Dr4b(int left_port, int right_port);
 
 	void init();
-	void go_to(double degrees);
-	void move_manual(int power);
-	void push_down(int millivolts);
+	void move_to(double degrees);
 	void hold();
 
 	double position() const;
@@ -18,5 +16,5 @@ class Dr4b {
 
   private:
 	pros::MotorGroup arm;
-	bool manual = false;
+	bool moving = false;
 };
