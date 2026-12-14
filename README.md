@@ -18,4 +18,4 @@ L1, R1 and the other buttons do nothing.
 2. Hold R2. The lift should go up and "Lift position" on the brain screen should rise. It stops at 600.
 3. The claw starts open. Press A to close it.
 
-Ports and limits are in `include/robot_config.hpp`.
+Ports and limits are in `include/constants.hpp`.
